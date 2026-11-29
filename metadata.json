@@ -1,0 +1,6 @@
+{
+  "name": "Solar EV Charging System",
+  "description": "Smart IoT monitoring dashboard for Electric Vehicle Charging Using Solar Panel with local Wi-Fi module discovery, live telemetry, and Demo Mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

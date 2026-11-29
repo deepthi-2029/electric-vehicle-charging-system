@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #070b14;
+    color: #f1f5f9;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes solarDashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes solarSunPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes batteryChargeShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-energy-flow {
+  stroke-dasharray: 8 6;
+  animation: solarDashFlow 1.05s linear infinite;
+}
+
+.animate-sun-pulse {
+  transform-origin: center;
+  animation: solarSunPulse 2.4s ease-in-out infinite;
+}
+
+.animate-battery-shimmer {
+  animation: batteryChargeShimmer 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-energy-flow,
+  .animate-sun-pulse,
+  .animate-battery-shimmer {
+    animation: none !important;
+  }
+}
